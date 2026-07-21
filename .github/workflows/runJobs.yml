@@ -1,8 +1,12 @@
-name: Merge-Tests
+name: Run SmartBank Suite
+
 on:
   push:
-    branches: [ master ]
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
 
+  workflow_dispatch:
 env:
   KEY_HEADER: "X-API-KEY: ${{ secrets.REFLECT_API_KEY }}"
   PAYLOAD: "{ \"gitHub\": { \"owner\": \"<OWNER>\", \"repo\": \"<REPO>\", \"sha\": \"${{ github.event.pull_request.head.sha }}\" } }"
